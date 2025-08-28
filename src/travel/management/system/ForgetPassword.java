@@ -1,0 +1,156 @@
+package travel.management.system;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.sql.*;
+
+public class ForgetPassword extends JFrame implements ActionListener{
+    
+    JTextField tfusername,tfname,tfquestion,tfanswer,tfpassword;
+    JButton search,retrieve,back;
+    
+    ForgetPassword(){
+        setBounds(350,200,850,380);
+        getContentPane().setBackground(Color.WHITE);
+        setLayout(null);
+                
+            // panel
+        JPanel p1 = new JPanel();
+        p1.setBounds(30,30, 500,280);
+        p1.setLayout(null);
+        add(p1);
+        
+          ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("icons/forgotpassword.jpg"));
+      Image i2 = i1.getImage().getScaledInstance(250, 250, Image.SCALE_DEFAULT);
+        ImageIcon i3 = new ImageIcon(i2);
+        JLabel image = new JLabel(i3);
+        image.setBounds(580, 50, 250, 250);
+        add(image);
+        
+            //for username
+        JLabel lblusername = new JLabel("username");
+        lblusername.setBounds(40,20,100,25);
+        lblusername.setFont(new Font("Tahoma",Font.BOLD,14));
+        p1.add(lblusername);
+        
+          //for username box
+        tfusername = new JTextField();
+        tfusername.setBounds(220,20,150,25);
+        tfusername.setBorder(BorderFactory.createEmptyBorder());
+        p1.add(tfusername);
+        
+            //for name
+        JLabel lblname = new JLabel("Name");
+        lblname.setBounds(40,60,100,25);
+        lblname.setFont(new Font("Tahoma",Font.BOLD,14));
+        p1.add(lblname);
+        
+          //for name box
+        tfname = new JTextField();
+        tfname.setBounds(220,60,150,25);
+        tfname.setBorder(BorderFactory.createEmptyBorder());
+        p1.add(tfname);
+        
+             //for question
+        JLabel lblquestion = new JLabel("Security Question");
+        lblquestion.setBounds(40,100,150,25);
+        lblquestion.setFont(new Font("Tahoma",Font.BOLD,14));
+        p1.add(lblquestion);
+        
+          //for question box
+        tfquestion = new JTextField();
+        tfquestion.setBounds(220,100,150,25);
+        tfquestion.setBorder(BorderFactory.createEmptyBorder());
+        p1.add(tfquestion);
+                
+             //for answer
+        JLabel lblanswer = new JLabel("Answer");
+        lblanswer.setBounds(40,140,150,25);
+        lblanswer.setFont(new Font("Tahoma",Font.BOLD,14));
+        p1.add(lblanswer);
+        
+          //for answer box
+        tfanswer = new JTextField();
+        tfanswer.setBounds(220,140,150,25);
+        tfanswer.setBorder(BorderFactory.createEmptyBorder());
+        p1.add(tfanswer);
+        
+        
+        //button
+        retrieve = new JButton("Retrieve");
+        retrieve.setBounds(380,140,100,25);
+        retrieve.setBackground(Color.GRAY);
+        retrieve.setForeground(Color.WHITE);
+//        retrieve.setFont(new Font("Tahoma",Font.BOLD,14));
+        retrieve.addActionListener(this);
+        p1.add(retrieve);
+        
+         //button
+        search = new JButton("search");
+        search.setBounds(380,20,100,25);
+        search.setBackground(Color.GRAY);
+        search.setForeground(Color.WHITE);
+//        search.setFont(new Font("Tahoma",Font.BOLD,14));
+       search.addActionListener(this);
+        p1.add(search);
+        
+        
+                 
+             //for pass
+        JLabel lblpassword = new JLabel("Password");
+        lblpassword.setBounds(40,180,150,25);
+        lblpassword.setFont(new Font("Tahoma",Font.BOLD,14));
+        p1.add(lblpassword);
+        
+          //for answer box
+        tfpassword = new JTextField();
+        tfpassword.setBounds(220,180,150,25);
+        tfpassword.setBorder(BorderFactory.createEmptyBorder());
+        p1.add(tfpassword);
+        
+        //back button
+                back = new JButton("Back");
+        back.setBounds(150,230,100,25);
+        back.setBackground(Color.GRAY);
+        back.setForeground(Color.WHITE);
+//        back.setFont(new Font("Tahoma",Font.BOLD,14));
+       back.addActionListener(this);
+        p1.add(back);
+        
+                setVisible(true);
+    }
+        public void actionPerformed(ActionEvent ae){
+        if(ae.getSource()==search){
+           try{ 
+               String query ="select *from account where username='"+tfusername.getText()+"'";
+               Conn c = new Conn();
+               ResultSet rs= c.s.executeQuery(query);
+               while(rs.next()){
+                   tfname.setText(rs.getString("name"));
+                    tfquestion.setText(rs.getString("security"));
+               }
+           }catch(Exception e){
+               e.printStackTrace();
+           }
+        }else if(ae.getSource()==retrieve){
+               try{ 
+               String query ="select *from account where answer='"+tfanswer.getText()+"' AND username='"+tfusername.getText()+"'";
+               Conn c = new Conn();
+               ResultSet rs= c.s.executeQuery(query);
+               while(rs.next()){
+                   tfpassword.setText(rs.getString("password"));
+               }
+           }catch(Exception e){
+               e.printStackTrace();
+           }
+        }else{
+            setVisible(false);
+            new Login();
+        }
+    }
+    
+    public static void main(String[] args){
+        new ForgetPassword();
+    }
+}

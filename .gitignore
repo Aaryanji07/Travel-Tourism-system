@@ -1,0 +1,35 @@
+# NetBeans project files
+nbproject/private/
+nbproject/Makefile-
+nbproject/Package-
+nbproject/Config-
+
+# Build output
+build/
+dist/
+
+# Compiled class files
+*.class
+
+# Generated sources
+src/generated-sources/
+
+# Logs
+*.log
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE files
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Misc
+*.bak
+*.swp
+
+# Ignore test results
+/test/results/
